@@ -103,8 +103,7 @@ const positions = [
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
         <!-- Advert image — shown first on mobile to catch attention immediately -->
         <div class="order-1 min-w-0 lg:order-2">
-          <!-- Opens the PDF in a pop-up viewer on larger screens; on phones (where
-               in-page PDF viewing is unreliable) it falls back to opening the PDF in a new tab. -->
+          <!-- Opens the notice in a view-only pop-up (falls back to the PDF if scripts are off). -->
           <a
             id="notice-preview"
             href="/documents/Careers-Technical-Manager-Dec2026-ITWASCO.pdf"
@@ -168,63 +167,44 @@ const positions = [
     </div>
   </section>
 
-  <!-- PDF viewer pop-up for the vacancy notice -->
+  <!-- View-only pop-up showing the vacancy notice; closed with the X, Esc, or a click outside -->
   <dialog
     id="notice-dialog"
-    aria-label="Official vacancy notice"
-    class="m-auto h-[92vh] w-[min(960px,94vw)] max-h-none max-w-none overflow-hidden rounded-2xl p-0 shadow-2xl backdrop:bg-gray-900/70 backdrop:backdrop-blur-sm"
+    aria-label="Official vacancy notice — Technical Manager"
+    class="m-auto max-h-[94vh] w-[min(860px,94vw)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-gray-900/75 backdrop:backdrop-blur-sm"
   >
-    <div class="flex h-full flex-col bg-white">
-      <div class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 sm:px-5">
-        <p class="truncate text-sm font-semibold text-gray-900 sm:text-base">Vacancy Notice — Technical Manager</p>
-        <div class="flex flex-shrink-0 items-center gap-2">
-          <a
-            href="/documents/Careers-Technical-Manager-Dec2026-ITWASCO.pdf"
-            download
-            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
-          >
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download
-          </a>
-          <button
-            type="button"
-            data-close-notice
-            aria-label="Close"
-            class="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
-          >
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <iframe
-        id="notice-frame"
-        title="Technical Manager vacancy notice (PDF)"
-        class="w-full flex-1 bg-gray-100"
-      ></iframe>
+    <button
+      type="button"
+      data-close-notice
+      aria-label="Close"
+      class="fixed right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-700 shadow-lg transition-colors hover:bg-gray-100 hover:text-gray-900 sm:right-5 sm:top-5"
+    >
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="max-h-[94vh] overflow-y-auto rounded-xl bg-white shadow-2xl">
+      <img
+        src="/images/careers/technical-manager-dec2026.png"
+        alt="ITWASCO Official Vacancy Notice — Technical Manager, applications close December 14, 2026"
+        class="block w-full select-none"
+        draggable="false"
+      />
     </div>
   </dialog>
 
   <script>
-    const trigger = document.getElementById("notice-preview") as HTMLAnchorElement | null;
+    const trigger = document.getElementById("notice-preview");
     const dialog = document.getElementById("notice-dialog") as HTMLDialogElement | null;
-    const frame = document.getElementById("notice-frame") as HTMLIFrameElement | null;
-    // Phones generally can't show a PDF inside a page, so they keep the
-    // link's default behaviour (open the PDF in a new tab).
-    const canEmbedPdf = window.matchMedia("(min-width: 768px)").matches && "showModal" in HTMLDialogElement.prototype;
 
-    if (trigger && dialog && frame && canEmbedPdf) {
+    if (trigger && dialog && "showModal" in HTMLDialogElement.prototype) {
       trigger.addEventListener("click", (event) => {
         event.preventDefault();
-        if (!frame.src) frame.src = `${trigger.href}#view=FitH`;
         dialog.showModal();
         document.body.style.overflow = "hidden";
       });
       dialog.querySelector("[data-close-notice]")?.addEventListener("click", () => dialog.close());
-      // Clicking the dimmed backdrop (outside the panel) closes the viewer.
+      // Clicking the dimmed area outside the notice closes it.
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog) dialog.close();
       });

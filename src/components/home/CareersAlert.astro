@@ -1,6 +1,6 @@
 ---
-// Kenya time is UTC+3. Deadline: 20 July 2026 at 5:00 PM EAT
-const deadline = new Date("2026-07-20T17:00:00+03:00");
+// Kenya time is UTC+3. Technical Manager vacancy closes 14 December 2026 (end of day EAT)
+const deadline = new Date("2026-12-14T23:59:59+03:00");
 // Banner shows a "Closed" state for one week after the deadline, then
 // disappears from the home page entirely.
 const removalDate = new Date(deadline.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -13,9 +13,8 @@ const isRemoved = now >= removalDate;
 if (isRemoved) return;
 
 const careers = {
-  title: "We're Hiring: Managing Director, Technical Manager & HR Manager",
-  closingDate: "Monday, 20th July 2026",
-  closingTime: "5:00 PM (Kenya Time)",
+  title: "We're Hiring: Technical Manager (3 Years Contract)",
+  closingDate: "Monday, 14th December 2026",
   careersUrl: "/careers",
   // ISO string passed to client-side countdown
   deadlineISO: deadline.toISOString(),
@@ -52,12 +51,12 @@ const careers = {
 
           {isClosed ? (
             <p class="mt-1.5 text-sm text-gray-600">
-              Applications closed {careers.closingDate} at {careers.closingTime}.
+              Applications closed {careers.closingDate}.
             </p>
           ) : (
             <>
               <p class="mt-1.5 text-sm font-semibold text-red-600">
-                Closing: {careers.closingDate} at {careers.closingTime}
+                Closing: {careers.closingDate}
               </p>
 
               <!-- Countdown -->

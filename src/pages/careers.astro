@@ -2,8 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const now = new Date();
-// 20 July 2026 at 5:00 PM Kenya Time (EAT = UTC+3)
-const DEADLINE = new Date("2026-07-20T17:00:00+03:00");
+// Technical Manager vacancy: applications close 14 December 2026 (end of day, Kenya Time, UTC+3).
+// The notice gives a date only, so no closing time is shown on the page.
+const DEADLINE = new Date("2026-12-14T23:59:59+03:00");
 // Vacancy notice stays visible in a "Closed" state for one week after the
 // deadline, then disappears from the site entirely.
 const REMOVAL_DATE = new Date(DEADLINE.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -36,75 +37,33 @@ const removalDateFormatted = REMOVAL_DATE.toLocaleDateString("en-KE", {
 
 const positions = [
   {
-    id: "md",
-    title: "Managing Director",
-    terms: "3 Years Contract (Renewable)",
-    summary:
-      "Provide strategic leadership, ensure efficient operations, regulatory compliance, and quality water and sanitation service delivery. Reports to the Board of Directors and is accountable for the company's overall performance.",
-    responsibilities: [
-      "Provide visionary leadership and strategic direction for ITWASCO",
-      "Ensure compliance with WASREB's corporate governance and regulatory standards",
-      "Oversee financial management, operational efficiency, and customer service delivery",
-      "Develop and implement policies, business plans, and performance targets",
-      "Foster stakeholder engagement with shareholders, consumers, and regulators",
-    ],
-    qualifications: [
-      "Bachelor's degree in Engineering, Business Administration, Finance, Environment or related field",
-      "Master's degree in a relevant discipline is an added advantage",
-      "At least 7 years of experience, with 3 years in senior management",
-      "Strong knowledge of the water and sanitation sector",
-    ],
-    documentUrl: "/documents/Careers-Managing-Director-ITWASCO.pdf",
-  },
-  {
     id: "technical-manager",
     title: "Technical Manager",
-    terms: "3 Years Contract",
+    terms: "3 Years Contract · Technical Department · Reports to the Managing Director",
     summary:
-      "Lead technical operations across water production, distribution, and Non-Revenue Water (NRW) reduction, ensuring efficient and equitable water supply within ITWASCO's service area.",
+      "To lead technical operations across water production, distribution and Non-Revenue Water (NRW) reduction, ensuring an efficient and equitable water supply within ITWASCO's service area.",
     responsibilities: [
       "Track production capacity and recommend improvements where necessary",
-      "Lead meter installations, leak detection, and NRW reduction programs",
+      "Lead meter installations, leak detection and NRW reduction programs",
       "Develop and execute preventive maintenance plans for infrastructure and equipment",
-      "Supervise and build capacity of technicians, plumbers, and support staff",
+      "Supervise and build the capacity of technicians, plumbers and support staff",
       "Analyze system data and produce weekly and monthly operational reports",
     ],
     qualifications: [
-      "Diploma in Water Engineering, Civil Engineering, Mechanical, or equivalent from a recognized institution",
-      "5 years' experience in water utility operations",
-      "Experience managing teams and field-based operations",
-      "Knowledge of pumps, pipelines, controls, metering, water treatment, and NRW management",
+      "Diploma in Water Engineering, Civil Engineering, Mechanical Engineering or an equivalent qualification from a recognized institution",
+      "At least five (5) years' experience in water utility operations",
+      "Experience in managing teams and field-based operations",
+      "Knowledge of pumps, pipelines, controls, metering, water treatment and NRW management",
       "Experience in billing and revenue collection",
     ],
-    documentUrl: "/documents/Careers-Technical-Manager-ITWASCO.pdf",
-  },
-  {
-    id: "hr-manager",
-    title: "Human Resource Manager",
-    terms: "3 Years Contract",
-    summary:
-      "Provide HR services and training while maintaining relations between employees and management, fostering a harmonious working environment. Reports to the Managing Director.",
-    responsibilities: [
-      "Coordinate recruitment, on-boarding, orientation and induction of new employees",
-      "Maintain up-to-date personnel records and HR documentation",
-      "Implement staff training, development, and performance management systems",
-      "Facilitate disciplinary, grievance, and employee relations processes in line with Labour laws",
-      "Handle leave administration, monthly returns, and staff exit processes",
-    ],
-    qualifications: [
-      "Bachelor's degree, Higher Diploma, or Diploma in Human Resource Management or related field",
-      "Must be a member of IHRM (CHRP certification an added advantage)",
-      "Minimum of 3 years' work experience and proficiency in computer applications",
-      "High standards of integrity, ethical practice, and ability to work under pressure",
-    ],
-    documentUrl: "/documents/Careers-HR-Manager-ITWASCO.pdf",
+    documentUrl: "/documents/Careers-Technical-Manager-Dec2026-ITWASCO.pdf",
   },
 ];
 ---
 
 <BaseLayout
   title="Careers"
-  description="Careers at ITWASCO - Current job vacancies at Iten Tambach Water and Sewerage Company: Managing Director, Technical Manager, and Human Resource Manager."
+  description="Careers at ITWASCO - Vacancy: Technical Manager (3 Years Contract) at Iten Tambach Water and Sewerage Company. Applications close December 14, 2026."
 >
   {removed ? (
     <!-- Vacancy window fully closed and past the one-week grace period -->
@@ -146,8 +105,8 @@ const positions = [
         <div class="order-1 min-w-0 lg:order-2">
           <div class="mx-auto w-full max-w-sm rounded-2xl bg-white p-2 shadow-xl ring-1 ring-gray-200 sm:max-w-md">
             <img
-              src="/images/careers/vacancy-advert.png"
-              alt="ITWASCO Official Vacancy Notice — Managing Director, Technical Manager, Human Resource Manager"
+              src="/images/careers/technical-manager-dec2026.png"
+              alt="ITWASCO Official Vacancy Notice — Technical Manager, applications close December 14, 2026"
               class="block w-full rounded-xl"
             />
           </div>
@@ -165,20 +124,20 @@ const positions = [
           <p class="mx-auto mt-2 max-w-2xl text-base text-gray-600 sm:mt-4 sm:text-lg lg:mx-0">
             {expired
               ? "The application window below has closed. Full vacancy details remain available for reference."
-              : "ITWASCO invites applications from qualified candidates for the following vacancies, as officially advertised."}
+              : "ITWASCO invites applications from qualified and dedicated professionals to fill the position of Technical Manager, as officially advertised."}
           </p>
           <div class="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
             <a
               href="#positions"
               class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-primary-700"
             >
-              {expired ? "View Vacancy Details" : "View Open Positions"}
+              {expired ? "View Vacancy Details" : "View Open Position"}
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
             <a
-              href="/documents/Careers-Official-Notice-ITWASCO.pdf"
+              href="/documents/Careers-Technical-Manager-Dec2026-ITWASCO.pdf"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
@@ -200,7 +159,7 @@ const positions = [
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <p>
-            <strong class="text-gray-800">Applications Closed:</strong> The application window closed on {deadlineFormatted} at 5:00 PM. This notice remains available for reference until {removalDateFormatted}.
+            <strong class="text-gray-800">Applications Closed:</strong> The application window closed on {deadlineFormatted}. This notice remains available for reference until {removalDateFormatted}.
           </p>
         </div>
       </div>
@@ -213,7 +172,7 @@ const positions = [
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <p>
-            <strong>Deadline:</strong> All applications must be hand-delivered to ITWASCO Offices in Iten Town on or before {deadlineFormatted} at 5:00 PM. Any canvassing will lead to automatic disqualification.
+            <strong>Deadline:</strong> Applications must be received by {deadlineFormatted}. Only shortlisted candidates will be contacted. Canvassing in any form will lead to automatic disqualification.
           </p>
         </div>
       </div>
@@ -293,10 +252,10 @@ const positions = [
       <div class="mt-10 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
         <h3 class="mb-3 text-lg font-bold text-gray-900">How to Apply</h3>
         <p class="mb-4 text-sm text-gray-600">
-          Interested candidates should submit a cover letter, a detailed CV with three referees, copies of academic and professional certificates, and clearance certificates from EACC, HELB, KRA, CRB, and DCI (as per Chapter Six of the Constitution).
+          Interested candidates should submit a cover letter, a detailed Curriculum Vitae (CV) with three (3) referees, copies of academic and professional certificates, and valid clearance certificates from EACC, HELB, KRA, CRB and DCI (as per Chapter Six of the Constitution of Kenya).
         </p>
         <div class="rounded-lg bg-gray-50 p-4 text-sm text-gray-700">
-          <p class="font-semibold text-gray-900">Submit applications to:</p>
+          <p class="font-semibold text-gray-900">Applications should be addressed and submitted to:</p>
           <p class="mt-1">The Chairperson, Board of Directors</p>
           <p>Iten Tambach Water and Sewerage Company Limited (ITWASCO)</p>
           <p>P.O. Box 700-30700, Iten</p>
@@ -309,9 +268,9 @@ const positions = [
   <section class="py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl bg-primary-600 px-8 py-12 text-center sm:px-12">
-        <h2 class="text-2xl font-bold text-white sm:text-3xl">Questions About These Vacancies?</h2>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Questions About This Vacancy?</h2>
         <p class="mx-auto mt-4 max-w-xl text-primary-100">
-          Contact us for any enquiries regarding these positions.
+          Contact us for any enquiries regarding this position.
         </p>
         <a
           href="/contact"

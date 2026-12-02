@@ -4,5 +4,11 @@
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "binding": "ASSETS", "directory": "./dist" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Non-secret runtime config. Secrets (SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY,
+  // ADMIN_PASSWORD, JWT_SECRET) are set as Secrets in the Cloudflare dashboard.
+  "vars": {
+    "SUPABASE_URL": "https://vihgcsavozppizxvhuqb.supabase.co",
+    "ADMIN_USERNAME": "admin"
+  }
 }
